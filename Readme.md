@@ -14,3 +14,8 @@ Periodo: Septiembre - Diciembre 2026
 |2.|Conexiones Remotas para Bases de Datos SQL| Crear y administrar usuarios y privilegios para conexiones desde internet o redes locales|60 |🟢 Conlcuida|
 |3.|<a href="https://github.com/Fernando33368/Practicas_BDN_240161/tree/master/docs" style="color: inherit; text-decoration: none;"> Manipulacion de Datos en Conexiones Remotas a Bases de Datos Relacionales </a>|Crear Procedimientos Almacenados, Funciones, Tablas Derivada, Importacion de Datos en el Contexto E-Commerce|??|🟢 Concluida |
 |4.|Examen Práctico Instalación de Postgre y MySQL en un VPS|Instalar, Configurar, Desplegar y Simular datos en los Servicios de Bases de Datos Relacionales Remotas|100|🟢 Concluida |
+
+### Tabla de la linea de tiempo
+| Nombre | Descripción | Estatus |
+|---|---|---|
+| Linea de Tiempo del Congreso | Realizar una linea de tiempo debido a las inasistencias del primer dia del Congreso NEXT UTXJ 2026 | 🟢 Concluida |
