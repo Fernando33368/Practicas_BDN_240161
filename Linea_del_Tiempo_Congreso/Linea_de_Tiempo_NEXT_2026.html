@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi línea de tiempo · 2º NEXT UTXJ 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap">
+<style>
+:root{--rgb1:0,229,255;--rgb2:185,103,255;--rgb3:255,43,214;
+--a1:rgb(var(--rgb1));--a2:rgb(var(--rgb2));--hot:rgb(var(--rgb3));
+--bg:#040913;--ink:#e4f3ff;--muted:#7d98b5;--line:rgba(var(--rgb1),.24);--glass:rgba(8,18,34,.74);
+--head:'Orbitron','Segoe UI',system-ui,sans-serif;--body:'Rajdhani','Segoe UI',system-ui,sans-serif;--mono:'Share Tech Mono',ui-monospace,Consolas,monospace}
+:root[data-pal="verde"]{--rgb1:57,255,140;--rgb2:0,180,255;--rgb3:255,214,10}
+:root[data-pal="ambar"]{--rgb1:255,176,0;--rgb2:255,90,60;--rgb3:0,229,255}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:1.08rem;line-height:1.5;min-height:100vh;
+background:radial-gradient(circle at 12% 8%,rgba(var(--rgb2),.2),transparent 42%),radial-gradient(circle at 88% 28%,rgba(var(--rgb1),.15),transparent 46%),radial-gradient(circle at 40% 100%,rgba(var(--rgb3),.1),transparent 40%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+background-image:linear-gradient(rgba(var(--rgb1),.07) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--rgb1),.07) 1px,transparent 1px);background-size:48px 48px;
+-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 80%);animation:grid 14s linear infinite}
+@keyframes grid{to{background-position:0 48px,48px 0}}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.28;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.wrap{max-width:900px;margin:0 auto;padding:34px 20px 90px;position:relative}
+button{font:inherit}
+button:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.status{font-family:var(--mono);font-size:.82rem;letter-spacing:.06em;color:var(--a1);margin:0 0 14px;text-transform:uppercase;animation:rise .6s ease both}
+.status::before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:50%;background:#39ff88;box-shadow:0 0 10px #39ff88;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+h1{position:relative;font-family:var(--head);font-weight:900;font-size:clamp(2rem,7vw,3.7rem);line-height:1.05;margin:0 0 12px;letter-spacing:.02em;color:#fff;text-shadow:0 0 16px rgba(var(--rgb1),.7),0 0 44px rgba(var(--rgb1),.35)}
+h1::before,h1::after{content:attr(data-text);position:absolute;left:0;right:0;top:0;pointer-events:none;opacity:0}
+h1::before{color:var(--a1);text-shadow:none;animation:glitch1 6s steps(1) 2.6s infinite}
+h1::after{color:var(--hot);text-shadow:none;animation:glitch2 6s steps(1) 2.6s infinite}
+@keyframes glitch1{0%,92%,100%{opacity:0}93%{opacity:.9;transform:translate(-4px,1px);clip-path:inset(10% 0 55% 0)}95%{opacity:.9;transform:translate(3px,-1px);clip-path:inset(60% 0 8% 0)}97%{opacity:0}}
+@keyframes glitch2{0%,92%,100%{opacity:0}94%{opacity:.9;transform:translate(4px,-1px);clip-path:inset(45% 0 30% 0)}96%{opacity:.9;transform:translate(-3px,1px);clip-path:inset(5% 0 70% 0)}98%{opacity:0}}
+.caret{display:inline-block;width:.5ch;height:.9em;margin-left:4px;vertical-align:-.08em;background:var(--a1);box-shadow:0 0 12px var(--a1);animation:blink 1s steps(2) infinite}
+header>p:last-child{margin:0;color:var(--muted);max-width:58ch;animation:rise .8s ease .3s both}
+.theme,.tab{font-family:var(--mono);font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);background:var(--glass);border:1px solid var(--line);padding:9px 16px;cursor:pointer;
+clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);transition:background .25s,color .25s,transform .2s,border-color .25s}
+.theme:hover,.tab:hover{background:rgba(var(--rgb1),.16);color:var(--a1);transform:translateY(-2px)}
+.theme{white-space:nowrap;animation:rise .6s ease .2s both}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 4px}
+.stat{position:relative;background:var(--glass);border:1px solid var(--line);padding:14px 16px;text-align:center;backdrop-filter:blur(6px);animation:rise .7s ease both}
+.stat:nth-child(2){animation-delay:.12s}.stat:nth-child(3){animation-delay:.24s}
+.stat::before{content:"";position:absolute;left:-1px;top:-1px;width:12px;height:12px;border-left:2px solid var(--a1);border-top:2px solid var(--a1)}
+.stat::after{content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-right:2px solid var(--hot);border-bottom:2px solid var(--hot)}
+.stat b{display:block;font-family:var(--head);font-weight:800;font-size:2rem;line-height:1.1;color:var(--a1);text-shadow:0 0 18px rgba(var(--rgb1),.7)}
+.stat span{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+.tab{animation:rise .6s ease both}
+.tab:nth-child(2){animation-delay:.2s}.tab:nth-child(3){animation-delay:.27s}.tab:nth-child(4){animation-delay:.34s}.tab:nth-child(5){animation-delay:.41s}.tab:nth-child(6){animation-delay:.48s}.tab:nth-child(7){animation-delay:.55s}
+.tab[aria-pressed="true"]{background:rgba(var(--rgb1),.2);color:var(--a1);border-color:var(--a1);text-shadow:0 0 10px rgba(var(--rgb1),.8)}
+.tab.mine[aria-pressed="true"]{background:rgba(var(--rgb3),.2);color:var(--hot);border-color:var(--hot);text-shadow:0 0 10px rgba(var(--rgb3),.8)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.count{font-family:var(--mono);font-size:.82rem;color:var(--muted);margin:0 0 22px}
+.count::before{content:"> ";color:var(--a1)}
+.timeline{position:relative;margin:0;padding:0 0 0 34px;list-style:none}
+.timeline::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+background:linear-gradient(to bottom,transparent 0 30%,var(--a1) 50%,transparent 70% 100%) 0 0/100% 320px repeat-y,rgba(var(--rgb1),.2);
+filter:drop-shadow(0 0 4px var(--a1));animation:draw 1.6s cubic-bezier(.3,.7,.2,1) both,flow 3.2s linear infinite}
+@keyframes draw{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes flow{from{background-position:0 0,0 0}to{background-position:0 320px,0 0}}
+.day{font-family:var(--head);font-weight:800;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--a1);text-shadow:0 0 14px rgba(var(--rgb1),.7);margin:34px 0 14px -34px;padding-left:34px;position:relative}
+.day::before{content:"";position:absolute;left:1px;top:.2em;width:15px;height:15px;margin-left:-8px;background:var(--bg);border:2px solid var(--a1);box-shadow:0 0 14px var(--a1),inset 0 0 6px var(--a1);transform:rotate(45deg)}
+.day small{display:block;font-family:var(--mono);font-weight:400;font-size:.8rem;letter-spacing:.08em;color:var(--muted);text-shadow:none}
+.ev{position:relative;margin:0 0 12px}
+.ev::before{content:"";position:absolute;left:-39px;top:22px;width:11px;height:11px;background:var(--bg);border:2px solid var(--a1);transform:rotate(45deg);transition:transform .3s,background .3s,box-shadow .3s}
+.ev:hover::before,.ev.open::before{background:var(--a1);box-shadow:0 0 14px var(--a1);transform:rotate(45deg) scale(1.3)}
+.ev.mine::before{border-color:var(--hot);background:var(--hot);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--rgb3),.7)}70%,100%{box-shadow:0 0 0 14px rgba(var(--rgb3),0)}}
+.ev::after{content:"";position:absolute;left:-28px;top:27px;width:0;height:1px;background:var(--a1);box-shadow:0 0 6px var(--a1);transition:width .3s}
+.ev:hover::after,.ev.open::after{width:26px}
+.ev.mine::after{background:var(--hot);box-shadow:0 0 6px var(--hot)}
+.card{position:relative;overflow:hidden;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(var(--rgb1),.16),transparent 62%),var(--glass);backdrop-filter:blur(7px);border:1px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card::before,.card::after{content:"";position:absolute;width:12px;height:12px;pointer-events:none;transition:width .3s,height .3s}
+.card::before{left:-1px;top:-1px;border-left:2px solid var(--a1);border-top:2px solid var(--a1)}
+.card::after{right:-1px;bottom:-1px;border-right:2px solid var(--a2);border-bottom:2px solid var(--a2)}
+.card:hover{transform:translateX(5px);border-color:var(--a1);box-shadow:0 0 26px -8px rgba(var(--rgb1),.7)}
+.card:hover::before,.card:hover::after{width:22px;height:22px}
+.ev.mine .card{background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(var(--rgb3),.18),transparent 62%),var(--glass);border-color:rgba(var(--rgb3),.55)}
+.ev.mine .card::before{border-color:var(--hot)}
+.ev.mine .card:hover{box-shadow:0 0 26px -8px rgba(var(--rgb3),.8);border-color:var(--hot)}
+.head{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 18px;background:none;border:0;color:inherit;text-align:left;cursor:pointer}
+.time{font-family:var(--mono);font-size:.9rem;color:var(--a1);white-space:nowrap;text-shadow:0 0 8px rgba(var(--rgb1),.6)}
+.ev.mine .time{color:var(--hot);text-shadow:0 0 8px rgba(var(--rgb3),.6)}
+.title{font-weight:600;font-size:1.18rem;line-height:1.25}
+.kind{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:3px 9px;white-space:nowrap}
+.ev.mine .kind{color:var(--hot);border-color:rgba(var(--rgb3),.6)}
+.bw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.ev.open .bw{grid-template-rows:1fr}
+.body{min-height:0;overflow:hidden;visibility:hidden;transition:visibility .45s}
+.ev.open .body{visibility:visible}
+.pad{position:relative;padding:0 18px 18px;border-top:1px dashed var(--line);opacity:0;transform:translateY(-6px);transition:opacity .35s ease .08s,transform .35s ease .08s}
+.ev.open .pad{opacity:1;transform:none}
+.pad::after{content:"";position:absolute;left:0;right:0;top:-40px;height:40px;pointer-events:none;background:linear-gradient(transparent,rgba(var(--rgb1),.22),transparent);opacity:0}
+.ev.open .pad::after{animation:sweep 1.1s ease .1s 1 both}
+@keyframes sweep{from{top:-40px;opacity:1}to{top:100%;opacity:0}}
+.body h3{font-family:var(--head);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--a1);margin:16px 0 4px}
+.body p{margin:0;max-width:65ch}
+.meta{font-family:var(--mono);color:var(--muted);font-size:.86rem;margin-top:14px!important}
+.todo{color:var(--muted);font-style:italic}
+.photos{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.photos figure{margin:0;width:150px}
+.photos img{width:150px;height:110px;object-fit:cover;background:var(--line);display:block;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.photos img:hover{transform:scale(1.05);box-shadow:0 0 18px rgba(var(--rgb1),.6)}
+.photos figcaption{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:4px}
+.ph{width:150px;height:110px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-size:.72rem;color:var(--muted);padding:6px}
+.links a{font-family:var(--mono);font-size:.88rem;color:var(--a1);margin-right:14px;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.links a:hover{border-color:var(--a1)}
+section.final{margin-top:60px}
+section.final h2{font-family:var(--head);font-weight:800;font-size:1.7rem;margin:0 0 6px;text-shadow:0 0 18px rgba(var(--rgb1),.5)}
+section.final h2::before{content:"// ";color:var(--a1)}
+.note{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;gap:14px}
+.box{position:relative;background:var(--glass);backdrop-filter:blur(6px);border:1px solid var(--line);border-left:3px solid var(--a1);padding:18px 20px;opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.box.in{opacity:1;transform:none}
+.box:hover{box-shadow:0 0 24px -8px rgba(var(--rgb1),.7)}
+.box:nth-child(2){border-left-color:var(--a2)}
+.box:nth-child(3){border-left-color:var(--hot)}
+.box h3{font-family:var(--head);font-size:1rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.box p{margin:0;max-width:65ch}
+footer{margin-top:50px;font-family:var(--mono);color:var(--muted);font-size:.82rem}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--a1),var(--a2),var(--hot));box-shadow:0 0 12px var(--a1);transform-origin:left;transform:scaleX(0);z-index:60}
+.rv{opacity:0;transform:translateX(-26px);filter:blur(6px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),filter .55s ease}
+.rv.in{opacity:1;transform:none;filter:none}
+.day.rv::before{transform:rotate(45deg) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) .15s}
+.day.rv.in::before{transform:rotate(225deg) scale(1)}
+@media (max-width:560px){.head{grid-template-columns:1fr auto}.time{grid-column:1/-1}.stats{gap:8px}.stat b{font-size:1.5rem}.top{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.box{opacity:1;transform:none;filter:none}.pad{opacity:1;transform:none}.progress{display:none}}
+.photos .evf{width:230px}
+.photos .evf img{width:230px;height:130px}
+.zoom{display:block;cursor:zoom-in}
+.box p+p{margin-top:.6em}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(2,6,14,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;cursor:zoom-out;backdrop-filter:blur(6px)}
+#lb[hidden]{display:none}
+#lb img{max-width:96vw;max-height:82vh;border:1px solid var(--a1);box-shadow:0 0 40px rgba(var(--rgb1),.5);animation:rise .3s ease}
+#lb p{margin:0;font-family:var(--mono);color:var(--muted)}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="lb" hidden><img alt=""><p></p></div>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+  <div class="top">
+    <header><p class="status" id="status"></p><h1 id="h-title"></h1><p id="h-sub"></p></header>
+    <button class="theme" id="theme" type="button">Cambiar color</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Filtrar"></div>
+  <p class="count" id="count"></p>
+  <ol class="timeline" id="timeline"></ol>
+  <section class="final">
+    <h2>Mi cierre del congreso</h2>
+    <p class="note">Esta sección la escribo yo, con mis propias palabras.</p>
+    <div class="grid" id="final"></div>
+  </section>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+/* ===================== EDITA SOLO ESTE BLOQUE =====================
+   Cada evento: [hora, tipo, título, ponente, lugar, asistí, extra]
+   - asistí: pon 1 en los eventos a los que fuiste (0 = no fui).
+   - extra (opcional): {notas:"...", fotos:[["fotos/archivo.jpg","pie"]], evid:["evidencias/captura.png"]}
+   Fotos en /fotos y capturas en /evidencias, junto a este archivo. */
+const CFG = {
+  titulo: "2º NEXT UTXJ 2026",
+  subtitulo: "Mi recorrido por el Congreso Internacional · Tecnologías de la Información, del 23 al 27 de noviembre.",
+  autor: "Fernando Miguel Pérez",
+  materia: "ITIID · 7A",
+  cierre: {"conclusiones": "De las conferencias del Congreso NEXT UTXJ 2026 me llevo nuevos conocimientos y una perspectiva más amplia sobre cómo está evolucionando la tecnología y la importancia que tiene en nuestra vida profesional y personal. Aprendí que la inteligencia artificial está transformando diferentes áreas, como el desarrollo de software, la seguridad informática, el análisis de datos y la toma de decisiones, pero también que debemos utilizarla de manera responsable y consciente.\nEn lo personal, considero que este congreso fue una experiencia enriquecedora porque me permitió conocer nuevas ideas, escuchar las experiencias de los ponentes y reflexionar sobre mi futuro como profesional en el área de Tecnologías de la Información. Me quedo con la motivación de seguir preparándome, mejorar mis habilidades y aprovechar las oportunidades para crecer tanto personal como profesionalmente.", "intereses": "• Conocer los avances y las nuevas aplicaciones de la IA en diferentes áreas.\n• Aprender sobre la seguridad informática y la importancia de proteger la información.\n• Comprender como el análisis de datos ayuda a resolver problemas y tomar mejores decisiones.", "meta": "Es seguir fortaleciendo mis conocimientos y habilidades en el área de tecnologías de la información. Además de mantenerme actualizado, aprender a utilizar nuevas herramientas y adquirir experiencia que me permita desarrollar proyectos de calidad. Tambien quiero terminar mi carrera profesional y seguir preparándome para alcanzar mis objetivos laborales y personales."}
+};
+const V="Conferencia virtual", T="Taller", M="Conferencia magistral", C="Conferencia presencial";
+const DIAS = [
+ {n:"Lunes 23 de noviembre", s:"Lunes 23", sede:"Modalidad virtual", ev:[
+  ["09:00 - 10:00",V,"De las Palabras a la Inteligencia Artificial: PLN en Español","Dr. Víctor Giovanni Morales Trujillo","Virtual",1,{"notas": "Asistí por Zoom. En la presentación se habló del español fuera de los países hispanohablantes: más de 127 millones de hablantes potenciales viven en países no hispanohablantes y más de la mitad están en EE. UU., lo que muestra el alcance que puede tener el procesamiento del lenguaje natural en español.", "evid": [["evidencias/lunes-1.jpg", "Captura de Zoom · 9:15 a. m."]]}],
+  ["10:00 - 11:00",V,"Innovación digital con IA responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa","Dra. Yenny Villuendas-Rey","Virtual",1,{"notas": "Asistí por Zoom. La charla trató de cómo innovar con inteligencia artificial de forma responsable e inclusiva, poniendo atención a los sesgos algorítmicos, la transparencia y la representación equitativa.", "evid": [["evidencias/lunes-2.jpg", "Captura de Zoom · 10:10 a. m."]]}],
+  ["11:00 - 12:00",V,"No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás","Mtra. Erika Vilches González (Microsoft)","Virtual",1,{"notas": "Asistí por Zoom. La ponente habló con honestidad de lo difícil que está hoy el mercado laboral en tecnología y planteó razones para seguir adelante y qué cosas sí podemos controlar al prepararnos desde ahora.", "evid": [["evidencias/lunes-3.jpg", "Captura de Zoom · 11:28 a. m."]]}],
+  ["13:00 - 14:00",V,"Hackeando Mentes: La ingeniería Social y su impacto en México","MGTI. Ricardo Luis Ignacio Sánchez","Virtual",1,{"notas": "Asistí por Zoom. La conferencia explicó cómo la ingeniería social manipula a las personas, más que a los sistemas, y qué impacto tiene en México.", "evid": [["evidencias/lunes-4.jpg", "Captura de Zoom · 1:21 p. m."]]}],
+  ["14:00 - 15:00",V,"Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable","Dr. Héctor Pérez-Urbina (Tlanextli Group)","Virtual",1,{"notas": "Asistí por Zoom a la sesión de preguntas con el ponente. En la captura aparece el video del congreso que se proyectó durante la sesión.", "evid": [["evidencias/lunes-5.jpg", "Captura de Zoom · 2:11 p. m."]]}],
+  ["15:00 - 16:00",V,"IA en entornos de desarrollo reales","Ing. Irving Jahir Ramirez Flores","Virtual",1,{"notas": "Asistí por Zoom. En la presentación se mostró que los grandes fundadores de la tecnología empezaron siendo jóvenes sin fama, y se habló de cómo usar la IA en proyectos de desarrollo reales.", "evid": [["evidencias/lunes-6.jpg", "Captura de Zoom · 3:01 p. m."]]}],
+  ["16:00 - 17:00",V,"Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration","Mtro. Alexander Agudelo Cardenas","Virtual",1,{"notas": "Asistí por Zoom. El tema fue una arquitectura multimodal para que un robot móvil navegue combinando comandos en lenguaje natural y aprendizaje por demostración.", "evid": [["evidencias/lunes-7.jpg", "Captura de Zoom · 3:55 p. m."]]}],
+  ["17:00 - 18:00",V,"Análisis de datos para la toma de decisiones estratégicas","Dra. Lesly Katherin Herrera Riveros","Virtual",1,{"notas": "Asistí por Zoom. La diapositiva de la ponente se titulaba “De la Intuición a la Inteligencia Artificial: el pensamiento crítico en la era de los datos”, y la charla trató del análisis de datos para tomar mejores decisiones.", "evid": [["evidencias/lunes-8.jpg", "Captura de Zoom · 5:03 p. m."]]}]]},
+ {n:"Martes 24 de noviembre", s:"Martes 24", sede:"Cancha techada y laboratorios", ev:[
+  ["09:00 - 10:00",M,"Que nadie robe tu sonrisa","Paco de las empanadas","Cancha techada",1,{"notas": "Asistí a la conferencia magistral que nos asignaron en la cancha techada. Los talleres del martes eran para primero y cuarto cuatrimestre, y solo algunos para séptimo y décimo, así que mi actividad ese día fue esta conferencia.", "evid": [["evidencias/martes-1.jpg", "Foto durante la conferencia magistral"]]}],
+  ["09:00 - 13:00",T,"Construcción de aplicaciones Web modernas con Django y MySQL","Dr. Franco Rojas López","Lab 1",0],
+  ["09:00 - 12:00",T,"Uso de GitHub para control de versiones y manejo de código","I.T.I.C. Luis Alberto Flores Velázquez","Lab 2",0],
+  ["09:00 - 12:00",T,"Máster class de robótica con IA","Dr. Omar Arturo Domínguez Ramírez","Lab 3",0],
+  ["09:00 - 12:00",T,"Fundamentos de DFMA para la innovación","Dr. Eduardo Alvarado Santos","Lab 4",0],
+  ["09:00 - 12:00",T,"Inkscape: diseño gráfico vectorial","M.T.I. Ricardo Luna Santos","Lab 6",0],
+  ["12:00 - 15:00",T,"Anatomía de una idea: un recorrido por el proceso creativo de la ilustración","Lic. Fernanda Flores Negrete","Lab 6",0],
+  ["13:00 - 17:00",T,"Programar es lo fácil, lo difícil es entender qué quiere el cliente","Ing. Daniel Abinadab Arista Romero","Lab Idiomas",0],
+  ["13:00 - 17:00",T,"Evitando el desvelo: armando tu infraestructura segura y disponible","Ing. Iván Ernesto López Flores","Lab 1",0],
+  ["13:00 - 17:00",T,"Error 500: tic, tac, $$","Ing. Noé Aguilar Farias","Lab 3",0],
+  ["13:00 - 17:00",T,"De Junior a Arquitecto de Software","Ing. Luis Alejandro Gómez Santillán","Lab 4",0]]},
+ {n:"Miércoles 25 de noviembre", s:"Miércoles 25", sede:"Centro Cultural Xicotepec", ev:[
+  ["09:00 - 09:50",C,"Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales","Dr. Juan Carlos González Islas","Centro Cultural Xicotepec",1,{"notas": "Asistí a esta conferencia presencial en el Centro Cultural Xicotepec. En la foto se ve una diapositiva sobre el reconocimiento de la marcha en cuclillas (crouch gait) a partir de ángulos articulares.", "evid": [["evidencias/miercoles-1.jpg", "Foto en el Centro Cultural Xicotepec"]]}],
+  ["09:50 - 10:40",C,"Estado actual de la Inteligencia Artificial","Dr. Felix Agustín Castro Espinoza","Centro Cultural Xicotepec",1,{"notas": "Asistí a esta conferencia presencial. En la foto aparece la diapositiva “¿Qué es IA?”, que la define como un campo de estudio que busca explicar y emular el comportamiento inteligente con procesos computacionales.", "evid": [["evidencias/miercoles-2.jpg", "Foto en el Centro Cultural Xicotepec"]]}],
+  ["10:40 - 11:30",C,"Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial","Ing. Sergio Cruz Molina","Centro Cultural Xicotepec",1,{"notas": "Asistí a esta conferencia presencial. En la foto se ve el “Modelo OSI en la práctica”, usado para encontrar en qué capa falla una conexión: física y enlace, red, transporte o aplicación.", "evid": [["evidencias/miercoles-3.jpg", "Foto en el Centro Cultural Xicotepec"]]}],
+  ["12:00 - 12:50",C,"Machine Learning: aplicaciones en la salud","Dra. Abril Valeria Uriarte Arcia","Centro Cultural Xicotepec",1,{"notas": "Asistí a esta conferencia presencial. En la foto aparece una diapositiva sobre cómo el Machine Learning acelera el desarrollo de nuevos tratamientos al identificar candidatos de forma más eficiente.", "evid": [["evidencias/miercoles-4.jpg", "Foto en el Centro Cultural Xicotepec"]]}],
+  ["12:50 - 13:40",C,"La transición hacia el diagnóstico médico aumentado por IA","Dr. Antonio Alarcón Paredes","Centro Cultural Xicotepec",1,{"notas": "Asistí a esta conferencia presencial. En la foto se ve la diapositiva “¿Por qué hacer trabajos de apoyo en el diagnóstico?”, que explica que el diagnóstico de un especialista está limitado por la geografía y la disponibilidad.", "evid": [["evidencias/miercoles-5.jpg", "Foto en el Centro Cultural Xicotepec"]]}],
+  ["13:40 - 14:30",C,"Descifrando el sueño: el impacto de la Inteligencia Artificial en la apnea obstructiva","Dr. Elías Jesús Ventura Molina","Centro Cultural Xicotepec",0,{"notas": "Esta conferencia se pospuso para otro día, por lo que no hay evidencia."}]]},
+ {n:"Jueves 26 de noviembre", s:"Jueves 26", sede:"Cancha techada y laboratorios", ev:[
+  ["07:00 - 11:00",T,"Conociendo BigQuery y SQL en la nube","Ing. Ángel Iván Pérez Morales","Lab 3",0,{"notas": "Me inscribí a este taller, pero no asistí."}],
+  ["08:00 - 10:00",T,"Ingeniería de Prompts y LLMs con Python (parte I)","M.C.I.C. Alan Carlos Curiel Consuelos, M.C.C. Antonello Garibaldi Rodríguez, D.C.C. Emmanuel Alejandro Ruiz Fonseca","Lab 1",0],
+  ["08:00 - 10:00",T,"De los Datos a la Predicción: modelos de Machine Learning con Scikit-Learn (parte I)","D.C.C. Gerardo Acevedo Sánchez, D.C.C. Rodolfo Salgado Rivera, Dr. Cornelio Yáñez Márquez (CIC-IPN)","Lab 2",0],
+  ["09:00",M,"Construyendo tu ventaja desde cero","Adolfo Lazzari","Cancha techada",0],
+  ["11:00 - 13:00",T,"Ingeniería de Prompts y LLMs con Python (parte II)","M.C.I.C. Alan Carlos Curiel Consuelos, M.C.C. Antonello Garibaldi Rodríguez, D.C.C. Emmanuel Alejandro Ruiz Fonseca","Lab 1",0],
+  ["11:00 - 13:00",T,"De los Datos a la Predicción: modelos de Machine Learning con Scikit-Learn (parte II)","D.C.C. Gerardo Acevedo Sánchez, D.C.C. Rodolfo Salgado Rivera, Dr. Cornelio Yáñez Márquez (CIC-IPN)","Lab 2",1,{"notas": "Asistí a la segunda parte de este taller de Machine Learning con Scikit-Learn. No cuento con captura de evidencia."}],
+  ["13:00 - 17:00",T,"Pensamiento Computacional Práctico: decisiones, bucles y modularidad","M.T.I. Cupertino Luna Trejo","Lab 2",0],
+  ["13:00 - 16:00",T,"Del Concepto al Prototipo: diseño UI/UX ágil con Inteligencia Artificial","Ing. Arantxa Pérez Castillo","Lab 6",0],
+  ["14:00 - 18:00",T,"Houston, tenemos un bug: pruebas automatizadas y observabilidad en una app real (OrbitaKids)","Ing. René Jesús Nochebuena Guerrero","Lab 1",0]]},
+ {n:"Viernes 27 de noviembre", s:"Viernes 27", sede:"Cancha techada", ev:[
+  ["09:00 - 10:30",M,"Sí todo está saliendo bien, algo estás haciendo mal","Rafa Carbajal","Cancha techada",1,{"notas": "El ponente no pudo asistir por un problema familiar, así que esta conferencia no se llevó a cabo y no hay evidencia."}],
+  ["09:00","Demostración","6ª Demostración de Proyectos Integradores 2026","Área de Tecnologías de la Información","Cancha techada",0],
+  ["10:30 - 11:00",M,"Conferencia del atleta Duilio Jared Carrillo González","Duilio Jared Carrillo González","Cancha techada",1,{"notas": "Asistí a la conferencia en la cancha techada. En la diapositiva de la foto se lee “El frenón que me cambió la vida”.", "evid": [["evidencias/viernes-2.jpg", "Foto en la cancha techada · 10:09 a. m."]]}],
+  ["11:00 - 11:30",M,"¿IA-tu sabes?","L.S.C.A. Raúl Eduardo González Argote","Cancha techada",1,{"notas": "Asistí a esta conferencia en la cancha techada. En las pantallas se mostraban mapas.", "evid": [["evidencias/viernes-3.jpg", "Foto en la cancha techada · 11:36 a. m."]]}],
+  ["11:30 - 12:00",M,"Copilotos en el Aula: código, algoritmos y el futuro de la educación con IA","Ing. Fernando Alberto Aguilar Cano","Cancha techada",1,{"notas": "Asistí a esta conferencia sobre el uso de copilotos de IA en el aula, el código y los algoritmos.", "evid": [["evidencias/viernes-4.jpg", "Foto en la cancha techada · 12:31 p. m."]]}],
+  ["12:45 - 13:30",M,"¿De qué escuela vienes?","I.T.I.C. Rodolfo J. Cuevas Cabrera","Cancha techada",1,{"notas": "Asistí a esta conferencia y fui testigo de la entrega de un reconocimiento al ponente al terminar.", "evid": [["evidencias/viernes-5.jpg", "Foto en la cancha techada · entrega de reconocimiento"]]}],
+  ["13:30 - 14:15",M,"Del Código al Dato: construyendo la tecnología del futuro","Ing. Uriel Arturo Leal Romero","Cancha techada",1,{"notas": "Asistí a esta conferencia en la cancha techada. En la diapositiva de la foto se lee “De una compra a un indicador”.", "evid": [["evidencias/viernes-6.jpg", "Foto en la cancha techada · 2:45 p. m."]]}],
+  ["14:15 - 15:00",M,"Más Allá del Producto: personas, procesos e innovación","I.T.I.C. Edith Calva Pacheco","Cancha techada",1,{"notas": "Asistí a esta conferencia sobre personas, procesos e innovación más allá del producto.", "evid": [["evidencias/viernes-7.jpg", "Foto en la cancha techada · 3:09 p. m."]]}],
+  ["15:00 - 15:45",M,"Ecosistemas Digitales","M.B.A. Perla Salcedo Sánchez","Cancha techada",1,{"notas": "Asistí a esta conferencia. En las pantallas se leía “El ecosistema conectado”.", "evid": [["evidencias/viernes-8.jpg", "Foto en la cancha techada · 3:30 p. m."]]}],
+  ["15:45","Clausura","Clausura del congreso","","Cancha techada",0]]}
+];
+/* =================== FIN DEL BLOQUE EDITABLE =================== */
+
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#h-sub').textContent = CFG.subtitulo;
+$('#foot').textContent = CFG.autor + ' · ' + CFG.materia;
+document.title = 'Mi línea de tiempo · ' + CFG.titulo;
+
+const total = DIAS.reduce((a, d) => a + d.ev.length, 0);
+const mios = DIAS.reduce((a, d) => a + d.ev.filter(e => e[5]).length, 0);
+let dia = -1, soloMios = false;
+
+function tabs(){
+  const b = [`<button class="tab" type="button" data-d="-1" aria-pressed="${dia === -1}">Todos</button>`]
+    .concat(DIAS.map((d, i) => `<button class="tab" type="button" data-d="${i}" aria-pressed="${dia === i}">${esc(d.s)}</button>`));
+  if (mios) b.push(`<button class="tab mine" type="button" data-mine="1" aria-pressed="${soloMios}">Solo los que asistí (${mios})</button>`);
+  $('#tabs').innerHTML = b.join('');
+}
+
+function evento(e, id){
+  const [hora, tipo, titulo, pon, lugar, asistio, x = {}] = e;
+  const fotos = (x.fotos || []).map(f =>
+    `<figure><img src="${esc(f[0])}" alt="${esc(f[1])}" loading="lazy" onerror="this.outerHTML='<div class=&quot;ph&quot;>Falta: ${esc(f[0])}</div>'"><figcaption>${esc(f[1])}</figcaption></figure>`).join('');
+  const evid = (x.evid || []).map((e, k) => {
+    const [src, cap] = Array.isArray(e) ? e : [e, 'Evidencia ' + (k + 1)];
+    return `<figure class="evf"><a class="zoom" href="${esc(src)}" data-cap="${esc(cap)}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;ph&quot;>Falta: ${esc(src)}</div>'"></a><figcaption>${esc(cap)}</figcaption></figure>`;
+  }).join('');
+  const notas = asistio
+    ? `<h3>Mis notas</h3>${x.notas ? `<p>${esc(x.notas)}</p>` : '<p class="todo">Escribe aquí qué aprendiste, qué te llamó la atención y cómo lo conectas con tu carrera.</p>'}`
+    : (x.notas ? `<h3>Mis notas</h3><p>${esc(x.notas)}</p>` : '<p class="todo">Evento del programa oficial al que no asistí.</p>');
+  return `<li class="rv ev${asistio ? ' mine' : ''}">
+    <div class="card">
+      <button class="head" type="button" aria-expanded="false" aria-controls="b${id}">
+        <span class="time">${esc(hora)}</span><span class="title">${esc(titulo)}</span><span class="kind">${asistio ? 'Asistí · ' : ''}${esc(tipo)}</span>
+      </button>
+      <div class="bw"><div class="body" id="b${id}"><div class="pad">
+        <p class="meta">${esc(lugar)}${pon ? ' · ' + esc(pon) : ''}</p>
+        ${notas}
+        ${fotos ? `<div class="photos">${fotos}</div>` : ''}
+        ${evid ? `<h3>Evidencias</h3><div class="photos">${evid}</div>` : ''}
+      </div></div></div>
+    </div></li>`;
+}
+
+function lista(){
+  let html = '', n = 0;
+  DIAS.forEach((d, i) => {
+    if (dia !== -1 && dia !== i) return;
+    const evs = d.ev.map((e, k) => [e, i + '-' + k]).filter(([e]) => !soloMios || e[5]);
+    if (!evs.length) return;
+    n += evs.length;
+    html += `<li class="day rv">${esc(d.n)}<small>${esc(d.sede)}</small></li>` + evs.map(([e, id]) => evento(e, id)).join('');
+  });
+  $('#timeline').innerHTML = html;
+  reveal('#timeline .rv');
+  $('#count').textContent = n + (n === 1 ? ' evento' : ' eventos') + (mios ? ` · asistí a ${mios} de ${total}` : ` · marca con 1 los que asististe en el bloque editable`) + ' · toca uno para ver el detalle';
+}
+
+function finale(){
+  const c = CFG.cierre;
+  $('#final').innerHTML = [
+    ['Mis conclusiones', c.conclusiones, 'Escribe qué te llevas del congreso.'],
+    ['Mis puntos de interés', c.intereses, 'Escribe qué temas te llamaron más la atención y por qué.'],
+    ['Mi meta personal', c.meta, 'Escribe qué quieres lograr a partir de lo que viste.']
+  ].map(([t, x, h]) => `<div class="box"><h3>${t}</h3>${x ? x.split('\n').map(l => `<p>${esc(l)}</p>`).join('') : `<p class="todo">${h}</p>`}</div>`).join('');
+}
+
+$('#tabs').addEventListener('click', ev => {
+  const b = ev.target.closest('.tab'); if (!b) return;
+  if (b.dataset.mine) soloMios = !soloMios; else dia = +b.dataset.d;
+  tabs(); lista();
+});
+$('#timeline').addEventListener('click', ev => {
+  const h = ev.target.closest('.head'); if (!h) return;
+  const open = h.closest('.ev').classList.toggle('open');
+  h.setAttribute('aria-expanded', open);
+});
+$('#timeline').addEventListener('click', ev => {
+  const a = ev.target.closest('.zoom'); if (!a) return;
+  ev.preventDefault();
+  const lb = $('#lb'); lb.querySelector('img').src = a.getAttribute('href'); lb.querySelector('p').textContent = a.dataset.cap; lb.hidden = false;
+});
+$('#lb').addEventListener('click', () => { $('#lb').hidden = true; });
+addEventListener('keydown', e => { if (e.key === 'Escape') $('#lb').hidden = true; });
+const PAL=['','verde','ambar'];let pi=0;
+$('#theme').addEventListener('click',()=>{
+  pi=(pi+1)%PAL.length;
+  if(PAL[pi]) document.documentElement.dataset.pal=PAL[pi]; else delete document.documentElement.dataset.pal;
+});
+$('#timeline').addEventListener('pointermove',ev=>{
+  const c=ev.target.closest('.card'); if(!c) return;
+  const r=c.getBoundingClientRect();
+  c.style.setProperty('--mx',(ev.clientX-r.left)+'px'); c.style.setProperty('--my',(ev.clientY-r.top)+'px');
+});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function scramble(el){
+  if(!el||calm) return;
+  const t=el.dataset.t||(el.dataset.t=el.textContent), ch='01<>/\\[]{}#$%&';
+  let k=0; const id=setInterval(()=>{
+    el.textContent=[...t].map((c,i)=>(c===' '||c==='-'||c===':')?c:(i<k?c:ch[Math.random()*ch.length|0])).join('');
+    if(++k>t.length+2){el.textContent=t;clearInterval(id);}
+  },45);
+}
+function typeTitle(){
+  const el=$('#h-title'), t=CFG.titulo; el.dataset.text=t;
+  if(calm){el.textContent=t;return;}
+  let i=0; const tick=()=>{
+    el.innerHTML=esc(t.slice(0,i))+'<span class="caret"></span>';
+    if(i++<t.length) setTimeout(tick,70+Math.random()*60);
+  }; tick();
+}
+function stats(){
+  $('#status').textContent='> sys.online // timeline.init // 23-27 nov 2026';
+  $('#stats').innerHTML=[['Días',DIAS.length],['Eventos',total],['Asistí',mios]].map(([l,n])=>`<div class="stat"><b data-n="${n}">0</b><span>${l.toUpperCase()}</span></div>`).join('');
+  document.querySelectorAll('.stat b').forEach(b=>{
+    const n=+b.dataset.n,t0=performance.now();
+    const step=t=>{const k=Math.min(1,(t-t0)/1300);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);
+  });
+}
+/* Fondo animado: red de nodos que reacciona al mouse */
+(function(){
+  const cv=$('#bg'),g=cv.getContext('2d');
+  let W,H,P=[],mx=-999,my=-999,f=0,c1='0,229,255',c2='185,103,255';
+  function size(){
+    const d=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight;
+    cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0);
+    const n=Math.min(120,Math.floor(W*H/13000));
+    P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.5+.7,s:Math.random()<.18}));
+  }
+  function draw(){
+    if(f++%40===0){const cs=getComputedStyle(document.documentElement);c1=cs.getPropertyValue('--rgb1').trim();c2=cs.getPropertyValue('--rgb2').trim();}
+    g.clearRect(0,0,W,H);
+    for(const p of P){
+      if(!calm){p.x+=p.vx;p.y+=p.vy;}
+      if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+      const dx=mx-p.x,dy=my-p.y; if(!calm&&Math.hypot(dx,dy)<150){p.x+=dx*.004;p.y+=dy*.004;}
+    }
+    for(let i=0;i<P.length;i++){
+      const a=P[i];
+      for(let j=i+1;j<P.length;j++){
+        const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<135){g.strokeStyle=`rgba(${c1},${(1-d/135)*.28})`;g.lineWidth=1;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();}
+      }
+      const dm=Math.hypot(a.x-mx,a.y-my);
+      if(dm<170){g.strokeStyle=`rgba(${c2},${(1-dm/170)*.6})`;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(mx,my);g.stroke();}
+      g.fillStyle=a.s?`rgba(${c2},.9)`:`rgba(${c1},.7)`;g.beginPath();g.arc(a.x,a.y,a.s?a.r+1:a.r,0,6.283);g.fill();
+    }
+    if(!calm)requestAnimationFrame(draw);
+  }
+  addEventListener('resize',()=>{size();if(calm)draw();});
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;},{passive:true});
+  size(); draw();
+})();
+
+let io;
+function reveal(sel){
+  const els = document.querySelectorAll(sel);
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  if (!io) io = new IntersectionObserver(es => {
+    es.filter(x => x.isIntersecting).forEach((x, i) => {
+      x.target.style.transitionDelay = (i * 70) + 'ms';
+      x.target.classList.add('in');
+      scramble(x.target.querySelector('.time'));
+      io.unobserve(x.target);
+    });
+  }, {threshold: .12});
+  els.forEach(e => io.observe(e));
+}
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  $('#pg').style.transform = 'scaleX(' + (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + ')';
+}, {passive: true});
+tabs(); lista(); finale(); reveal('.box'); typeTitle(); stats();
+</script>
+</body>
+</html>
