@@ -121,6 +121,10 @@ SELECT
    FROM_HOST AS rol_host 
    FROM mysql.role_edges ORDER BY TO_USER, FROM_USER;
 
+/*==================================================================*/
+/*==================================================================*/
+
+
 
 /* Mensaje final */
 SELECT 'Los usuarios, roles y privilegios han sido creados correctamente' AS mensaje;
