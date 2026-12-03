@@ -20,8 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Prepare the dictionary-only site
+        run: |
+          mkdir -p _site
+          cp docs/diccionario_y_eer_03122026.html _site/index.html
+          cp docs/diccionario_y_eer_03122026.html _site/diccionario_y_eer_03122026.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
