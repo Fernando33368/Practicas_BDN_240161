@@ -1,4 +1,4 @@
-﻿name: Publish docs to GitHub Pages
+name: Publish docs to GitHub Pages
 on:
   push:
     branches:
@@ -20,13 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Prepare the dictionary-only site
+      - name: Prepare the combined site
         run: |
           mkdir -p _site
-          cp docs/diccionario_y_eer_03122026.html _site/index.html
-          cp docs/diccionario_y_eer_03122026.html _site/diccionario_y_eer_03122026.html
+          cp -R docs/. _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+
